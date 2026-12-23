@@ -1,0 +1,17 @@
+nt led1 = 6;
+int led2 = 7;
+
+void setup() {
+  pinMode(led1, OUTPUT);
+  pinMode(led2, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(led1, HIGH); // 6號腳位亮
+  digitalWrite(led2, LOW);  // 7號腳位滅
+  delay(1000);
+
+  digitalWrite(led1, LOW);  // 6號腳位滅
+  digitalWrite(led2, HIGH); // 7號腳位亮
+  delay(1000);
+}
