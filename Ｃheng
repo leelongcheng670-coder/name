@@ -1,0 +1,53 @@
+const int buttonPin = 7;
+const int ledPin = 3;
+
+float frequency = 4.0;
+
+unsigned long previousMillis = 0;
+unsigned long lastDebounceTime = 0;
+
+bool ledState = LOW;
+bool lastButtonState = HIGH;
+bool buttonState = HIGH;
+
+void setup() {
+  pinMode(buttonPin, INPUT_PULLUP);
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+
+  // 按鈕偵測
+  int reading = digitalRead(buttonPin);
+
+  if (reading != lastButtonState) {
+    lastDebounceTime = millis();
+  }
+
+  if (millis() - lastDebounceTime > 40) {
+
+    if (reading != buttonState) {
+      buttonState = reading;
+
+      if (buttonState == LOW) {
+        frequency = frequency / 2.0;
+
+        if (frequency < 0.05) {
+          frequency = 4.0;
+        }
+      }
+    }
+  }
+
+  lastButtonState = reading;
+
+  // LED 閃爍
+  unsigned long interval = 500.0 / frequency;
+
+  if (millis() - previousMillis >= interval) {
+    previousMillis = millis();
+
+    ledState = !ledState;
+    digitalWrite(ledPin, ledState);
+  }
+}
