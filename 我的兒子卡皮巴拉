@@ -1,0 +1,37 @@
+const int buttonPin = 2;
+const int outputD5 = 5;
+const int outputD6 = 6;
+const int inputD8 = 8;
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(buttonPin, INPUT_PULLUP);
+  pinMode(inputD8, INPUT_PULLUP);
+
+  pinMode(outputD5, OUTPUT);
+  pinMode(outputD6, OUTPUT);
+}
+
+void loop() {
+
+  // 讀取 D2 按鈕
+  int buttonState = digitalRead(buttonPin);
+
+  if (buttonState == LOW) {
+    digitalWrite(outputD5, LOW);
+    digitalWrite(outputD6, HIGH);
+  }
+  else {
+    digitalWrite(outputD5, HIGH);
+    digitalWrite(outputD6, LOW);
+  }
+
+  // 讀取 D8 電位
+  int stateD8 = digitalRead(inputD8);
+
+  Serial.print("D8 = ");
+  Serial.println(stateD8);
+
+  delay(500);
+}
